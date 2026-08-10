@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta name="google-site-verification" content="OkjV55cFHRVOaoSK7phwlj12W96sQXKdArWcjMbHq2U" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Novyq Dental è una piattaforma intelligente di pre-visita odontoiatrica che raccoglie dati, triage, foto e invia tutto al medico in modo ordinato." />
+  <title>Novyq Dental | Pre-visita odontoiatrica</title>
+
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --surface:#ffffff;
+      --text:#0f172a;
+      --muted:#5b6475;
+      --line:#e5eaf1;
+      --accent:#0f766e;
+      --accent-dark:#115e59;
+      --accent-soft:#e6fffb;
+      --shadow:0 18px 40px rgba(15,23,42,.08);
+      --radius:22px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, Arial, sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+
+    a{
+      color:inherit;
+      text-decoration:none;
+    }
+
+    img{
+      max-width:100%;
+      display:block;
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 32px));
+      margin:0 auto;
+    }
+
+    .nav{
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(14px);
+      background:rgba(246,248,251,.9);
+      border-bottom:1px solid rgba(229,234,241,.85);
+    }
+
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-shrink:0;
+    }
+
+    .site-logo{
+      display:block;
+      object-fit:contain;
+    }
+
+    .site-logo--header{
+      height:42px;
+      width:auto;
+      max-width:170px;
+    }
+
+    .site-logo--footer{
+      height:28px;
+      width:auto;
+      max-width:130px;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color:var(--muted);
+      font-weight:600;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a:hover{
+      color:var(--accent);
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border:0;
+      cursor:pointer;
+      border-radius:999px;
+      padding:14px 20px;
+      font-weight:800;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#fff;
+      box-shadow:0 14px 30px rgba(15,118,110,.22);
+    }
+
+    .btn-primary:hover{
+      background:var(--accent-dark);
+      transform:translateY(-1px);
+    }
+
+    .btn-secondary{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--line);
+    }
+
+    .btn-secondary:hover{
+      border-color:#c7d0dc;
+      transform:translateY(-1px);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      padding:78px 0 44px;
+      background:
+        radial-gradient(900px 500px at 80% 10%, rgba(20,184,166,.14), transparent 60%),
+        radial-gradient(700px 380px at 10% 0%, rgba(15,118,110,.10), transparent 55%);
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      font-weight:800;
+      font-size:.9rem;
+      border:1px solid rgba(15,118,110,.12);
+    }
+
+    h1{
+      margin:16px 0 16px;
+      font-size:clamp(2.5rem, 6vw, 5rem);
+      line-height:1.02;
+      letter-spacing:-.04em;
+    }
+
+    .lead{
+      font-size:1.12rem;
+      color:var(--muted);
+      max-width:62ch;
+      margin:0;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:26px;
+    }
+
+    .hero-card{
+      background:linear-gradient(180deg,#fff, #fbfdff);
+      border:1px solid var(--line);
+      border-radius:28px;
+      box-shadow:var(--shadow);
+      padding:24px;
+    }
+
+    .mini-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .mini-brand{
+      color:#0f766e;
+      font-weight:800;
+      letter-spacing:.04em;
+    }
+
+    .card{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:0 10px 28px rgba(15,23,42,.05);
+    }
+
+    .dashboard-card{
+      padding:18px;
+      border-radius:20px;
+    }
+
+    .dashboard-top{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+
+    .patient-name{
+      font-weight:900;
+      font-size:1.1rem;
+    }
+
+    .priority-box{
+      text-align:right;
+    }
+
+    .priority-high{
+      font-weight:900;
+      color:#b91c1c;
+    }
+
+    .muted{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .stat{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    .stat > div{
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+    }
+
+    .stat strong{
+      display:block;
+      font-size:1.5rem;
+      margin-bottom:4px;
+    }
+
+    .stat span{
+      color:var(--muted);
+      font-size:.96rem;
+    }
+
+    .hero-note{
+      margin-top:16px;
+      color:var(--muted);
+    }
+
+    .section{
+      padding:84px 0;
+    }
+
+    .section.alt{
+      background:#fff;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+    }
+
+    .section h2{
+      margin:0 0 14px;
+      font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+      letter-spacing:-.03em;
+    }
+
+    .section-lead{
+      color:var(--muted);
+      max-width:70ch;
+      margin:0 0 28px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:1.18rem;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .icon{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      display:grid;
+      place-items:center;
+      font-size:1.3rem;
+      margin-bottom:16px;
+      border:1px solid rgba(15,118,110,.1);
+    }
+
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+
+    .step{
+      background:var(--surface);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:0 10px 28px rgba(15,23,42,.05);
+    }
+
+    .step-num{
+      width:40px;
+      height:40px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      background:var(--accent);
+      color:#fff;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+
+    .highlight-card{
+      margin-top:18px;
+      border:2px solid var(--accent);
+      background:linear-gradient(180deg, #ffffff, #f2fffd);
+    }
+
+    .feature-list{
+      display:grid;
+      gap:12px;
+      padding:0;
+      margin:0;
+      list-style:none;
+    }
+
+    .feature-list li{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      color:var(--muted);
+      padding:14px 0;
+      border-top:1px solid var(--line);
+    }
+
+    .feature-list li:first-child{
+      border-top:0;
+      padding-top:0;
+    }
+
+    .check{
+      flex:0 0 auto;
+      width:26px;
+      height:26px;
+      border-radius:999px;
+      background:var(--accent-soft);
+      color:var(--accent);
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      margin-top:1px;
+    }
+
+    .contact-card{
+      margin-top:0;
+    }
+
+    .footer{
+      padding:34px 0 50px;
+      color:var(--muted);
+      font-size:.96rem;
+    }
+
+    .footer-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      padding-top:20px;
+    }
+
+    .footer-brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .steps{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+
+      .hero{
+        padding-top:54px;
+      }
+
+      .footer-inner{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+
+      .site-logo--header{
+        height:38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Novyq Dental">
+  <span style="font-weight: 900; font-size: 1.2rem; letter-spacing: .02em; color: #0f172a;">
+    Novyq Dental
+  </span>
+</a>
+
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#problema">Problema</a>
+        <a href="#come-funziona">Come funziona</a>
+        <a href="#funzioni">Funzioni</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#contatti">Richiedi una demo</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Piattaforma intelligente di pre-visita odontoiatrica</div>
+          <h1>La visita inizia prima che il paziente entri in studio.</h1>
+          <p class="lead">
+            NOVYQ raccoglie in anticipo informazioni anagrafiche, anamnestiche, di triage odontoiatrico e foto,
+            le organizza in modo intelligente e le trasmette al medico tempestivamente, così all’appuntamento
+            il dentista ha già tutto ciò che serve per essere pronto e risparmiare tempo.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#come-funziona">Scopri il flusso</a>
+            <a class="btn btn-secondary" href="#funzioni">Vedi le funzioni</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="mini-top">
+            <strong>Dashboard studio</strong>
+            <span class="mini-brand">NOVYQ</span>
+          </div>
+
+          <div class="card dashboard-card">
+            <div class="dashboard-top">
+              <div>
+                <div class="patient-name">Mario Rossi</div>
+                <div class="muted">Questionario completato</div>
+              </div>
+              <div class="priority-box">
+                <div class="priority-high">ALTA</div>
+                <div class="muted">Priorità</div>
+              </div>
+            </div>
+
+            <div class="stat">
+              <div>
+                <strong>5 min</strong>
+                <span>per compilare</span>
+              </div>
+              <div>
+                <strong>PDF</strong>
+                <span>referto ordinato</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="hero-note">
+            Raccolta dati, triage, notifica email e gestione dashboard in un unico flusso.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="problema">
+      <div class="container">
+        <h2>Il problema</h2>
+        <p class="section-lead">
+          Nella pre-visita odontoiatrica tradizionale il paziente impiega tempo a scrivere tutto in studio,
+          i dati arrivano spesso in modo disordinato e il dentista, quando il paziente entra, conosce ancora poco del caso.
+          Questo fa perdere tempo allo studio e non aiuta a trasmettere un’immagine professionale e organizzata.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">⌛</div>
+            <h3>Il paziente perde tempo</h3>
+            <p>Compila tutto in studio, spesso con fretta e senza il giusto contesto.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🗂️</div>
+            <h3>Dati disorganizzati</h3>
+            <p>Le informazioni arrivano sparse e non sempre sono facili da leggere o da usare subito.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">👨‍⚕️</div>
+            <h3>Il dentista sa poco all’arrivo</h3>
+            <p>Quando il paziente entra in studio, spesso bisogna ancora capire tutto da zero.</p>
+          </article>
+        </div>
+
+        <div class="card highlight-card">
+          <h3>Con Novyq cambia tutto</h3>
+          <p>
+            Il dentista arriva all’appuntamento già preparato, risparmia tempo e offre al paziente un’esperienza più ordinata,
+            moderna e professionale.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="come-funziona">
+      <div class="container">
+        <div class="eyebrow">Come funziona</div>
+        <h2>Un flusso semplice, dal primo contatto allo studio già preparato.</h2>
+        <p class="section-lead">
+          Novyq accompagna il paziente prima della visita, raccoglie le informazioni in modo intelligente
+          e le consegna al medico già ordinate e pronte da leggere.
+        </p>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Contatto paziente-medico</h3>
+            <p>Il paziente chiama lo studio e prende l’appuntamento con il medico.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Invio link Novyq</h3>
+            <p>Lo studio invia il link della pre-visita Novyq al paziente.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Questionario compilato e inviato</h3>
+            <p>Il paziente compila il questionario Novyq e lo invia allo studio.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-num">4</div>
+            <h3>Paziente in studio, tutto organizzato</h3>
+            <p>Quando arriva in studio, il dentista ha già tutte le informazioni pronte e ordinate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="funzioni">
+      <div class="container">
+        <div class="eyebrow">Funzioni principali</div>
+        <h2>Tutto quello che serve per una pre-visita ordinata.</h2>
+        <p class="section-lead">
+          Novyq non si limita a raccogliere dati: li organizza, li rende leggibili e li prepara per il medico in modo tempestivo.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">📄</div>
+            <h3>PDF completo e ordinato</h3>
+            <p>Referto chiaro con ipotesi clinica principale, differenziali, priorità e risposte del paziente.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧠</div>
+            <h3>Triage intelligente</h3>
+            <p>Domande che cambiano in base al caso e aiutano a capire subito la situazione clinica.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">📬</div>
+            <h3>Email di notifica</h3>
+            <p>Il dentista riceve subito la segnalazione quando il questionario viene completato.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🗂️</div>
+            <h3>Dashboard studio</h3>
+            <p>Gestione pazienti, ricerca rapida, priorità, stato della visita e note del dentista.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⏱️</div>
+            <h3>Meno tempo perso</h3>
+            <p>Lo studio arriva all’appuntamento già preparato e riduce il tempo della raccolta iniziale.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">👔</div>
+            <h3>Immagine professionale</h3>
+            <p>Il paziente percepisce organizzazione, attenzione e un flusso moderno e ordinato.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="confronto">
+      <div class="container">
+        <div class="eyebrow">Cosa fa Novyq</div>
+        <h2>La visita inizia prima che il paziente entri in studio.</h2>
+        <p class="section-lead">
+          Novyq raccoglie in anticipo informazioni anagrafiche, anamnestiche, di triage odontoiatrico e foto,
+          le organizza in modo intelligente e le trasmette al medico tempestivamente, così il paziente arriva già preparato
+          e il dentista ha tutto quello che serve per lavorare con più ordine e meno tempo perso.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">📄</div>
+            <h3>PDF ordinato</h3>
+            <p>Referto con priorità, ipotesi clinica, differenziali e risposte del paziente.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">🧠</div>
+            <h3>Triage intelligente</h3>
+            <p>Domande differenziate in base al caso e raccolta strutturata delle informazioni.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">📬</div>
+            <h3>Email di notifica</h3>
+            <p>Il medico riceve il segnale quando il questionario è stato completato.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contatti">
+      <div class="container">
+        <div class="eyebrow">Contatti</div>
+        <h2>Richiedi una demo</h2>
+        <p class="section-lead">
+          Per informazioni, demo o collaborazione puoi contattarmi direttamente.
+        </p>
+
+        <div class="card contact-card">
+          <ul class="feature-list">
+            <li><span class="check">✓</span><span>Email: <strong>novyq.dental@libero.it</strong></span></li>
+            <li><span class="check">✓</span><span>Telefono: <strong>375 119 0833</strong></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <div class="container footer-inner">
+    <div style="font-weight: 900; color: #0f172a;">Novyq Dental</div>
+
+    <div>Pre-visita odontoiatrica per studi dentistici</div>
+
+    <div>Email: novyq.dental@libero.it · Tel: 375 119 0833</div>
+  </div>
+</footer>
+
+  <script>
+    console.log("Novyq Dental loaded");
+  </script>
+</body>
+</html>

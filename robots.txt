@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://niccololeonardini0-debug.github.io/novyq-dental-site/sitemap.xml
